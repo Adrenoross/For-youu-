@@ -3,633 +3,556 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday Hikari ✿</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Our Private Universe 💖</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         :root {
-            --bg: #fff5f8;
-            --pink: #ffb3d9;
-            --light-pink: #ffc0e0;
-            --pastel-pink: #ffd9e8;
-            --mint: #b8f3d8;
-            --light-mint: #d5f7e8;
-            --yellow: #fffacd;
-            --lavender: #e6d4f5;
-            --dark: #5a4a6e;
-            --white: #fffbfe;
+            --pink-pastel: #ffb7c5;
+            --pink-glow: #ff6b8b;
+            --lavender: #e8dbfc;
+            --baby-blue: #b3cde3;
+            --mint: #ccebc5;
+            --soft-white: rgba(255, 255, 255, 0.85);
+            --text-main: #4a4352;
         }
 
-        html, body {
-            height: 100%;
-            width: 100%;
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            font-family: 'Quicksand', sans-serif;
-            background: linear-gradient(135deg, var(--bg) 0%, var(--light-mint) 30%, var(--lavender) 100%);
-            color: var(--dark);
-            line-height: 1.8;
-            scroll-behavior: smooth;
-            position: relative;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fff0f5 0%, #e7f0fd 100%);
+            color: var(--text-main);
             overflow-x: hidden;
+            min-height: 100vh;
         }
 
-        /* Decorative background elements */
-        body::before {
-            content: '✿ ✿ ✿';
+        /* Ambient Canvas Animations */
+        #ambient-canvas {
             position: fixed;
-            top: 5%;
-            left: 5%;
-            font-size: 1.5rem;
-            color: var(--pink);
-            opacity: 0.3;
-            z-index: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
+            z-index: 1;
         }
 
-        body::after {
-            content: '✿ ✿ ✿';
-            position: fixed;
-            bottom: 10%;
-            right: 5%;
-            font-size: 1.5rem;
-            color: var(--mint);
-            opacity: 0.3;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        /* Outer border/frame effect */
-        .page-frame {
-            position: fixed;
-            top: 10px;
-            left: 10px;
-            right: 10px;
-            bottom: 10px;
-            border: 3px dashed var(--pink);
-            border-radius: 20px;
-            pointer-events: none;
-            z-index: 10;
-            box-shadow: inset 0 0 20px rgba(255, 179, 217, 0.1);
-        }
-
-        .page-frame::before {
-            content: '';
-            position: absolute;
-            top: -8px;
-            left: 20px;
-            width: 15px;
-            height: 15px;
-            background: var(--mint);
-            border-radius: 50%;
-        }
-
-        .page-frame::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            right: 20px;
-            width: 15px;
-            height: 15px;
-            background: var(--pink);
-            border-radius: 50%;
-        }
-
-        main {
+        /* Screen States App Management */
+        .app-container {
             position: relative;
-            z-index: 5;
-            padding: 60px 20px 40px;
-        }
-
-        /* Header/Banner */
-        .header {
-            text-align: center;
-            margin-bottom: 3rem;
-            background: white;
-            padding: 2rem;
-            border-radius: 20px;
-            border: 4px solid var(--pink);
-            box-shadow: 0 8px 20px rgba(255, 179, 217, 0.15);
-            position: relative;
-            animation: slideDown 0.8s ease-out;
-        }
-
-        .header::before,
-        .header::after {
-            content: '★';
-            position: absolute;
-            top: -15px;
-            font-size: 1.5rem;
-            color: var(--yellow);
-        }
-
-        .header::before {
-            left: 20px;
-        }
-
-        .header::after {
-            right: 20px;
-        }
-
-        .header h1 {
-            font-family: 'Fredoka', sans-serif;
-            font-size: clamp(2rem, 8vw, 3.5rem);
-            background: linear-gradient(135deg, var(--pink), var(--mint), var(--lavender));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .subheader {
-            font-size: 1.1rem;
-            color: var(--dark);
-            font-weight: 500;
-        }
-
-        /* Navigation - Decorative Links */
-        nav {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-bottom: 2rem;
-            padding: 0 20px;
-        }
-
-        nav a {
-            display: inline-block;
-            background: white;
-            border: 2px solid var(--pink);
-            color: var(--dark);
-            padding: 0.6rem 1.2rem;
-            border-radius: 15px;
-            text-decoration: none;
-            font-family: 'Fredoka', sans-serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(255, 179, 217, 0.2);
-        }
-
-        nav a:hover {
-            background: var(--pink);
-            color: white;
-            transform: translateY(-3px);
-        }
-
-        /* Content sections */
-        section {
-            max-width: 900px;
-            margin: 0 auto 3rem;
-            background: white;
-            border-radius: 20px;
-            padding: 2.5rem;
-            border: 3px solid var(--light-pink);
-            box-shadow: 0 10px 30px rgba(255, 179, 217, 0.12);
-            animation: fadeInUp 0.8s ease-out;
-            position: relative;
-        }
-
-        section::before {
-            content: '';
-            position: absolute;
-            top: -15px;
-            left: 20px;
-            width: 20px;
-            height: 20px;
-            background: var(--mint);
-            border-radius: 50%;
-        }
-
-        section h2 {
-            font-family: 'Fredoka', sans-serif;
-            font-size: clamp(1.5rem, 5vw, 2.3rem);
-            color: var(--pink);
-            margin-bottom: 1.5rem;
-            text-align: center;
-            font-weight: 700;
-            position: relative;
-            padding-bottom: 1rem;
-        }
-
-        section h2::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--pink), var(--mint));
+            z-index: 2;
+            max-width: 480px; /* Locked to standard mobile-app viewpoint width */
             margin: 0 auto;
-            border-radius: 2px;
-        }
-
-        /* Content Cards */
-        .content-grid {
-            display: grid;
-            gap: 1.5rem;
-            animation: fadeIn 1s ease-out;
-        }
-
-        .card {
-            background: linear-gradient(135deg, rgba(255, 192, 224, 0.3), rgba(184, 243, 216, 0.3));
-            padding: 1.8rem;
-            border-radius: 15px;
-            border: 2px dashed var(--pink);
-            transition: all 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(255, 179, 217, 0.2);
-        }
-
-        .card h3 {
-            color: var(--dark);
-            font-family: 'Fredoka', sans-serif;
-            margin-bottom: 0.8rem;
-            font-size: 1.1rem;
-        }
-
-        .card p {
-            color: var(--dark);
-            line-height: 1.8;
-        }
-
-        /* Letter/Message */
-        .letter {
-            background: white;
-            border: 3px solid var(--pink);
-            padding: 2.5rem;
-            border-radius: 15px;
-            max-width: 700px;
-            margin: 0 auto;
-            box-shadow: 0 12px 30px rgba(255, 179, 217, 0.15);
-            position: relative;
-        }
-
-        .letter::before {
-            content: '💌';
-            position: absolute;
-            top: -25px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 2.5rem;
-        }
-
-        .letter p {
-            margin-bottom: 1.2rem;
-            color: var(--dark);
-            line-height: 1.9;
-        }
-
-        .signature {
-            text-align: right;
-            margin-top: 2rem;
-            font-family: 'Fredoka', sans-serif;
-            color: var(--pink);
-            font-weight: 600;
-        }
-
-        /* Decorative divider */
-        .divider {
-            text-align: center;
-            margin: 2.5rem 0;
-            font-size: 1.5rem;
-            opacity: 0.5;
-        }
-
-        /* Floating singing element */
-        .floating-singer {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 80px;
-            height: 80px;
-            background: var(--pink);
-            border-radius: 50%;
+            min-height: 100vh;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            animation: float 3s ease-in-out infinite, bounce 2s ease-in-out infinite;
-            z-index: 100;
-            box-shadow: 0 10px 25px rgba(255, 179, 217, 0.4);
-            border: 3px solid white;
-            cursor: pointer;
+            flex-direction: column;
+            padding: 20px;
         }
 
-        .floating-singer::before {
-            content: '♪';
-            position: absolute;
-            font-size: 1.5rem;
-            color: white;
-            top: 10px;
-            left: 10px;
-            animation: musicFloat 2s ease-in-out infinite;
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease-out forwards;
+            flex-direction: column;
+            width: 100%;
+            flex-grow: 1;
         }
 
-        .floating-singer::after {
-            content: '♫';
-            position: absolute;
-            font-size: 1.5rem;
-            color: white;
-            bottom: 10px;
-            right: 10px;
-            animation: musicFloat 2s ease-in-out infinite 0.3s;
-        }
-
-        /* Decorative text */
-        .decorative-text {
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--dark);
-            margin: 1.5rem 0;
-            font-style: italic;
-            opacity: 0.7;
-        }
-
-        /* Animations */
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .screen.active {
+            display: flex;
         }
 
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-15px);
-            }
+        /* UI Cards Aesthetic */
+        .card {
+            background: var(--soft-white);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(182, 199, 223, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: transform 0.2s ease;
         }
 
-        @keyframes bounce {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
+        h1, h2, h3 {
+            color: var(--text-main);
+            margin-top: 0;
         }
 
-        @keyframes musicFloat {
-            0%, 100% {
-                opacity: 0;
-                transform: translateY(0px);
-            }
-            50% {
-                opacity: 1;
-                transform: translateY(-10px);
-            }
+        p {
+            line-height: 1.6;
+            font-size: 0.95rem;
         }
 
-        /* Mobile */
-        @media (max-width: 768px) {
-            .page-frame {
-                top: 5px;
-                left: 5px;
-                right: 5px;
-                bottom: 5px;
-            }
+        /* Universal Action Buttons */
+        .btn {
+            background: linear-gradient(135deg, var(--pink-pastel) 0%, var(--pink-glow) 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 139, 0.3);
+            transition: all 0.2s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
 
-            main {
-                padding: 50px 15px 30px;
-            }
+        .btn:active {
+            transform: scale(0.97);
+        }
 
-            section {
-                padding: 1.8rem;
-                margin-bottom: 2rem;
-            }
+        .btn-secondary {
+            background: white;
+            color: var(--pink-glow);
+            border: 2px solid var(--pink-pastel);
+            box-shadow: none;
+        }
 
-            .floating-singer {
-                width: 60px;
-                height: 60px;
-                font-size: 2rem;
-                bottom: 20px;
-                right: 20px;
-            }
+        /* --- 1. LOCK SCREEN --- */
+        #lock-screen {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
 
-            nav {
-                gap: 0.6rem;
-                padding: 0 10px;
-            }
+        .heart-avatar {
+            font-size: 4rem;
+            animation: heartBeat 1.5s infinite;
+            margin-bottom: 20px;
+        }
 
-            nav a {
-                padding: 0.5rem 1rem;
-                font-size: 0.8rem;
-            }
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .pass-input {
+            width: 80%;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 2px solid var(--pink-pastel);
+            text-align: center;
+            font-size: 1.1rem;
+            outline: none;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.9);
+        }
+
+        /* --- 2. DASHBOARD MAIN HUB --- */
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .grid-menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .menu-item {
+            background: var(--soft-white);
+            padding: 20px 15px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border: 1px solid rgba(255,255,255,0.5);
+            transition: all 0.2s ease;
+        }
+
+        .menu-item:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .menu-icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .menu-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* --- 3. MOOD SECTION --- */
+        .mood-box {
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            text-align: center;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.4);
+            margin: 15px 0;
+            border-left: 4px solid var(--pink-glow);
+        }
+
+        /* --- 4. AUDIO MUSIC HUB --- */
+        .audio-wrapper {
+            background: rgba(255,255,255,0.9);
+            padding: 12px;
+            border-radius: 18px;
+            margin-top: 15px;
+        }
+
+        select.music-select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--pink-pastel);
+            outline: none;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        /* --- 5. TIMELINE STYLING --- */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--pink-pastel);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .timeline-circle {
+            position: absolute;
+            left: -20px;
+            top: 3px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--pink-glow);
+            border: 2px solid white;
+        }
+
+        .timeline-date {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--pink-glow);
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            margin: 4px 0;
+            font-size: 0.95rem;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: var(--lavender);
+            margin-top: 5px;
+        }
+
+        /* --- 6. MINI-GAME STYLES --- */
+        #game-canvas-area {
+            width: 100%;
+            height: 250px;
+            background: white;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--baby-blue);
+        }
+
+        .floating-love {
+            position: absolute;
+            font-size: 1.8rem;
+            cursor: pointer;
+            user-select: none;
+            animation: rise 3.5s linear forwards;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(260px); opacity: 1; }
+            100% { transform: translateY(-40px); opacity: 0; }
+        }
+
+        /* --- 7. PHOTO MANAGEMENT DUMP --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .gallery-item {
+            background: white;
+            padding: 6px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .gallery-caption {
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* Countdown display layout */
+        .countdown-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+        }
+
+        .count-block {
+            text-align: center;
+        }
+
+        .count-num {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--pink-glow);
+            display: block;
+        }
+
+        .count-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #888;
         }
     </style>
 </head>
 <body>
-    <div class="page-frame"></div>
 
-    <main>
-        <!-- Header -->
-        <div class="header">
-            <h1>✿ Happy Birthday Hikari ✿</h1>
-            <p class="subheader">June 18 🎂💙</p>
+    <canvas id="ambient-canvas"></canvas>
+
+    <div class="app-container">
+
+        <div id="lock-screen" class="screen active">
+            <div class="heart-avatar">🌸</div>
+            <h2 style="color: var(--text-main); font-weight: 600;">Our Secret World</h2>
+            <p style="color: #7d7587; margin-bottom: 25px;">Enter your favorite special word to unlock</p>
+            <input type="password" id="password-field" class="pass-input" placeholder="Hint: date or nickname...">
+            <button class="btn" onclick="checkUnlockPassword()">Unlock Memory Box ✨</button>
+            <p id="lock-error" style="color: var(--pink-glow); font-size: 0.85rem; margin-top: 10px; display: none;">That's not our secret word! Try again love 💕</p>
         </div>
 
-        <!-- Navigation -->
-        <nav>
-            <a href="#about">About You</a>
-            <a href="#story">Our Story</a>
-            <a href="#wishes">Wishes</a>
-            <a href="#dates">Future Dates</a>
-            <a href="#letter">Letter</a>
-        </nav>
+        <div id="dashboard" class="screen">
+            <div class="nav-header">
+                <div>
+                    <h2 style="margin:0; font-size: 1.3rem;">Hello Beautiful! ✨</h2>
+                    <span id="live-date-ticker" style="font-size: 0.75rem; color: #888;"></span>
+                </div>
+                <div style="font-size: 1.4rem;">💖</div>
+            </div>
 
-        <div class="divider">✿ ~ ✿ ~ ✿</div>
+            <div id="anniversary-banner" class="card" style="display:none; background: linear-gradient(135deg, #fff3cd, var(--lavender)); border: 1px solid #ffeeba;">
+                🎉 **Happy Anniversary My Love!** A special message has unlocked across your app today!
+            </div>
 
-        <!-- About Section -->
-        <section id="about">
-            <h2>About My Pretty Girl 🌸</h2>
-            <div class="content-grid">
-                <div class="card">
-                    <h3>💙 Your Colors</h3>
-                    <p>Blue and grey—soft, calming, and perfectly you. These colors make me think of clear skies and peaceful moments. You are both.</p>
-                </div>
-                <div class="card">
-                    <h3>🎵 Your Song</h3>
-                    <p>"All That Matters" is your favorite, and now every time I hear it, I think of you. The lyrics, the melody, everything about it feels like you.</p>
-                </div>
-                <div class="card">
-                    <h3>🎬 Horror Lover</h3>
-                    <p>You love horror movies and the thrill they bring. I love that you're into something so cool and intense. It makes you even more interesting to me.</p>
-                </div>
-                <div class="card">
-                    <h3>🌺 Beautiful Flowers</h3>
-                    <p>Hibiscus and lily of the valley—both delicate and gorgeous. Just like you. ✿</p>
-                </div>
-                <div class="card">
-                    <h3>👯 Amazing Family</h3>
-                    <p>You have 4 wonderful siblings—2 amazing elder brothers, 1 incredible elder sister, and 1 adorable younger sister. Your family sounds as wonderful as you are.</p>
-                </div>
-                <div class="card">
-                    <h3>🥲 A Little Note</h3>
-                    <p>I know you're allergic to cabbages and tea leaves. I'll remember this forever. No cabbage, only love. 💕</p>
+            <div class="card" style="padding: 16px;">
+                <h3 style="font-size:0.95rem; margin-bottom:8px; display:flex; align-items:center; gap:6px;">🎵 Radio Station For Us</h3>
+                <div class="audio-wrapper">
+                    <select id="bg-track-picker" class="music-select" onchange="switchAppAudioTrack()">
+                        <option value="track2.mp3">Joy Again - Looking Out for You</option>
+                        <option value="track1.mp3">Jersey Club Slowed Mix</option>
+                        <option value="track3.mp3">JVKE, Annika Wells - her</option>
+                    </select>
+                    <audio id="global-music-node" controls style="width:100%; height:32px;" loop>
+                        <source id="global-music-source" src="track2.mp3" type="audio/mpeg">
+                    </audio>
                 </div>
             </div>
-        </section>
 
-        <div class="divider">✿ ♫ ✿ ♫ ✿</div>
-
-        <!-- Story Section -->
-        <section id="story">
-            <h2>Our Story So Far 📖</h2>
-            <div class="content-grid">
-                <div class="card">
-                    <h3>Last Week ✨</h3>
-                    <p>A chance encounter online that felt like destiny. One moment that changed everything. Meeting you wasn't luck—it was the best thing that could have happened to me.</p>
+            <div class="grid-menu">
+                <div class="menu-item" onclick="navigateTo('page-miss-you')">
+                    <span class="menu-icon">💌</span>
+                    <span class="menu-label">When You Miss Me</span>
                 </div>
-                <div class="card">
-                    <h3>First Conversations 💬</h3>
-                    <p>Hours that felt like minutes. Learning about you, your dreams, your family, what makes you laugh. Every word from you made me fall for you a little more.</p>
+                <div class="menu-item" onclick="navigateTo('page-sad')">
+                    <span class="menu-icon">🌧</span>
+                    <span class="menu-label">When You're Sad</span>
                 </div>
-                <div class="card">
-                    <h3>Your Laugh 💕</h3>
-                    <p>I could listen to it forever. Even through a screen, your laugh makes my day better. It's become my favorite sound in the world.</p>
+                <div class="menu-item" onclick="navigateTo('page-happy')">
+                    <span class="menu-icon">😄</span>
+                    <span class="menu-label">When You're Happy</span>
                 </div>
-                <div class="card">
-                    <h3>Your Birthday 🎉</h3>
-                    <p>June 18 is special now. Today, I celebrate YOU. The way you are, the person you're becoming, and the beautiful connection we've already started building.</p>
+                <div class="menu-item" onclick="navigateTo('page-sleep')">
+                    <span class="menu-icon">💤</span>
+                    <span class="menu-label">Before Sleep</span>
+                </div>
+                <div class="menu-item" onclick="navigateTo('page-gallery')">
+                    <span class="menu-icon">📸</span>
+                    <span class="menu-label">Our Gallery</span>
+                </div>
+                <div class="menu-item" onclick="navigateTo('page-timeline')">
+                    <span class="menu-icon">📖</span>
+                    <span class="menu-label">Our Timeline</span>
+                </div>
+                <div class="menu-item" onclick="navigateTo('page-future')">
+                    <span class="menu-icon">🚀</span>
+                    <span class="menu-label">Future Goals</span>
+                </div>
+                <div class="menu-item" onclick="navigateTo('page-surprise')">
+                    <span class="menu-icon">🎲</span>
+                    <span class="menu-label">Surprise Me!</span>
                 </div>
             </div>
-        </section>
 
-        <div class="divider">✿ ♪ ✿ ♪ ✿</div>
-
-        <!-- Wishes Section -->
-        <section id="wishes">
-            <h2>Birthday Wishes 🎂</h2>
-            <div class="content-grid">
-                <div class="card">
-                    <p>May this year bring you joy, adventure, and all the beautiful moments you deserve. 💙</p>
-                </div>
-                <div class="card">
-                    <p>I hope your birthday is filled with laughter, love, and everything that makes you happy. You deserve the world. 🌸</p>
-                </div>
-                <div class="card">
-                    <p>Thank you for being exactly who you are. For being authentic, kind, and absolutely wonderful. 💕</p>
-                </div>
-                <div class="card">
-                    <p>Here's to you, Hikari. May all your dreams come true. I'm excited to be part of your journey. ✨</p>
-                </div>
+            <div class="card" style="margin-top: 20px; padding: 15px; text-align: center;">
+                <span style="font-size: 0.8rem; font-weight: 600; color: var(--pink-glow)">✨ TODAY'S REMINDER ✨</span>
+                <p id="daily-routine-node" style="margin: 5px 0 0 0; font-size: 0.85rem; font-style: italic;"></p>
             </div>
-            <p class="decorative-text">~ singing in the background all day for you ~</p>
-        </section>
-
-        <div class="divider">✿ ♫ ✿ ♫ ✿</div>
-
-        <!-- Future Dates Section -->
-        <section id="dates">
-            <h2>Things I Want To Do With You 💫</h2>
-            <div class="content-grid">
-                <div class="card">
-                    <h3>🎬 Horror Movie Marathon</h3>
-                    <p>Sync up a scary movie and watch it together. I want to see you jump, scream, laugh. Horror nights with you sound perfect.</p>
-                </div>
-                <div class="card">
-                    <h3>🎵 Listen to "All That Matters"</h3>
-                    <p>Together, on repeat if you want. And you can tell me why it means so much to you. I want to love it because you do.</p>
-                </div>
-                <div class="card">
-                    <h3>☕ Morning Coffee Talks</h3>
-                    <p>Start our days together. No agenda, just you, me, and conversations. (No tea for you though! 😊)</p>
-                </div>
-                <div class="card">
-                    <h3>🌺 Flower Garden Dates</h3>
-                    <p>Explore hibiscus and lily of the valley gardens together. Virtual or in person, I want to share that with you.</p>
-                </div>
-                <div class="card">
-                    <h3>🎮 Games & Laughter</h3>
-                    <p>Find games we can play together. I want to hear you laugh, get excited, and just enjoy moments that are ours.</p>
-                </div>
-                <div class="card">
-                    <h3>✈️ Meeting You In Person</h3>
-                    <p>The biggest dream. To finally sit across from you, hug you, meet your amazing siblings, and experience real life with you. 💙</p>
-                </div>
-            </div>
-        </section>
-
-        <div class="divider">✿ ♫ ✿ ♫ ✿</div>
-
-        <!-- Letter Section -->
-        <section id="letter">
-            <div class="letter">
-                <h2 style="text-align: center; border: none; padding: 0;">A Letter to You 💌</h2>
-                <p>Hey Hikari,</p>
-                <p>I still can't believe this is real. A week ago, you didn't exist in my world. Now, I can't imagine my days without you in them.</p>
-                <p>You're so special. Your laugh, your authenticity, the way you listen, the way you care—everything about you makes my heart feel full. You make distance feel small because what we have feels so real, so genuine.</p>
-                <p>I love learning about you. Your family, your dreams, your favorite song, the horror movies you love, your beautiful appreciation for blue, grey, hibiscus, and lily of the valley. Every detail about you is becoming precious to me.</p>
-                <p>Thank you for taking a chance on someone you met online. Thank you for being yourself. Thank you for making this week absolutely unforgettable.</p>
-                <p>Happy birthday, Hikari. You deserve all the happiness in the world. And I'm so excited to spend more time with you, to get to know you even better, and to see where this beautiful connection takes us.</p>
-                <p>I'll be singing in the background of your day, celebrating YOU. 🎵💙</p>
-                <div class="signature">With all my heart,<br>Someone who's already fallen for you</div>
-            </div>
-        </section>
-
-        <div class="divider">✿ ♪ ✿ ♪ ✿</div>
-
-        <div style="text-align: center; padding: 2rem; color: var(--dark); font-size: 0.9rem; opacity: 0.7;">
-            <p>Made with love, for the sweetest girl 💕</p>
-            <p>Happy Birthday, Hikari! 🎂✨</p>
         </div>
-    </main>
 
-    <!-- Floating Singer Element -->
-    <div class="floating-singer" title="singing happy birthday to you! 🎵"></div>
+        <div id="page-miss-you" class="screen">
+            <div class="nav-header">
+                <button class="back-btn" onclick="navigateTo('dashboard')">◀</button>
+                <h3>When You Miss Me</h3>
+                <div></div>
+            </div>
+            <div class="card">
+                <div class="mood-box" id="text-container-miss">"Close your eyes and breathe. I am directly in your heart."</div>
+                <button class="btn" onclick="triggerTypewriterMessage('miss')">Get A Love Note 🌸</button>
+            </div>
+        </div>
 
-    <script>
-        // Smooth scroll for nav links
-        document.querySelectorAll('nav a').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const target = document.querySelector(link.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
+        <div id="page-sad" class="screen">
+            <div class="nav-header">
+                <button class="back-btn" onclick="navigateTo('dashboard')">◀</button>
+                <h3>When You're Sad</h3>
+                <div></div>
+            </div>
+            <div class="card">
+                <div class="mood-box" id="text-container-sad">"It's completely okay to have a bad day. I'm right here holding you."</div>
+                <button class="btn" onclick="triggerTypewriterMessage('sad')">Comfort Me 🌧</button>
+            </div>
+        </div>
 
-        console.log('Website loaded! The floating singer is visible in the bottom right corner.');
-        console.log('Music setup: To add music, upload ill-take-care-of-you.mp3 to your GitHub repo.');
-    </script>
-</body>
-</html>
+        <div id="page-happy" class="screen">
+            <div class="nav-header">
+                <button class="back-btn" onclick="navigateTo('dashboard')">◀</button>
+                <h3>When You're Happy</h3>
+                <div></div>
+            </div>
+            <div class="card">
+                <div class="mood-box" id="text-container-happy">"Your happiness is my entire world! Tell me everything!"</div>
+                <button class="btn" onclick="triggerTypewriterMessage('happy')">Celebrate Together 🥰</button>
+            </div>
+        </div>
+
+        <div id="page-sleep" class="screen">
+            <div class="nav-header">
+                <button class="back-btn" onclick="navigateTo('dashboard')">◀</button>
+                <h3>Before Sleep</h3>
+                <div></div>
+            </div>
+            <div class="card">
+                <div class="mood-box" id="text-container-sleep">"Rest your beautiful eyes. I will meet you in your dreams tonight."</div>
+                <button class="btn" onclick="triggerTypewriterMessage('sleep')">Goodnight Kiss 🌙</button>
+            </div>
+        </div>
+
+        <div id="page-gallery" class="screen">
+            <div class="nav-header">
+                <button class="back-btn" onclick="navigateTo('dashboard')">◀</button>
+                <h3>Our Photo Dump</h3>
+                <div></div>
+            </div>
+            <div class="card">
+                <label class="btn btn-secondary" style="display:block; text-align:center; padding:10px;">
+                    Upload New Image 📸
+                    <input type="file" id="client-gallery-input" accept="image/*" multiple style="display:none;" onchange="executePhotoUpload(event)">
+                </label>
+                <div class="gallery-grid" id="photo-dump-view">
+                    <div class="gallery-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%23ffb7c5'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>"><div class="gallery-caption">First Picture 💖</div></div>
+                    <div class="gallery-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%2394bbe9'><path d='M22 16V4c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L16 11l4 5H4l7-5z'/></svg>"><div class="gallery-caption">Our Laughs 🍕</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-timeline" class="screen">
+            <div class="nav-header">
+                <button class="back-btn" onclick="navigateTo('dashboard')">◀</button>
+                <h3>Our Love Journey</h3>
+                <div></div>
+            </div>
+            <div class="card">
+                <div class="timeline" id="timeline-feed">
+                    </div>
+            </div>
+        </div>
+
+        <div id="page-future" class="screen">
+            <div class="nav-header">
+                <button class="back-btn" onclick="navigateTo('dashboard')">◀</button>
+                <h3>Future Goals</h3>
+                <div></div>
+            </div>
+            <div class="card">
+                <h4>Next Meet-up Countdown ✈️</h4>
+                <div class="countdown-container">
+                    <div class="count-block"><span id="days-node" class="count-num">00</span><span class="count-label">Days</span></div>
+                    <div class="count-block"><span id="hours-node" class="count-num">00</span><span class="count-label">Hrs</span></div>
+                    <div class="count-block"><span id="mins-node" class="count-num">00</span><span class="count-label">Mins</span></div>
+                </div>
+                <hr style="border: 0; border-top: 1px dashed var(--pink-pastel); margin: 20px 0;">
+                <h4>Shared Bucket List</h4>
+                <ul style="text-align:left; padding-left:20px; font-size:0.9rem;" id="bucket-list-node"></ul>
+            </div>
+        </div>
+
+        <div id="page-surprise" class="screen">
+            <div class="nav-header">
+                <button class="back-btn" onclick="navigateTo('dashboard')">◀</button>
+                <h3>Catch My Love!</h3>
+                <div></div>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-weight: bold; margin-bottom: 10px; font-size: 0.9rem;">Score Counter: <span id="game-score-tag">0</span></div>
+                <div id="game-canvas-area">
+                    <p id="game-init-hint" style="font-size:0.8rem; padding-top:100px; color:#888;">Tap anywhere inside thi
